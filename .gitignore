@@ -1,0 +1,23 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+*.tmp
+*.temp
+
+# Claude Code
+.claude/
+
+# Downloaded source files (can be re-downloaded)
+nh_zips.json
+me_zips.json
+
+# Build artifacts
+node_modules/

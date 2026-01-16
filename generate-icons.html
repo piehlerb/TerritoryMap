@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate PWA Icons</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .icon-container { margin: 20px 0; }
+        canvas { border: 1px solid #ccc; margin: 5px; }
+        button { padding: 10px 20px; font-size: 16px; margin: 10px 5px; cursor: pointer; }
+        .download-links { margin-top: 20px; }
+        .download-links a { display: block; margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <h1>PWA Icon Generator</h1>
+    <p>Click the button to generate and download all icon sizes.</p>
+
+    <button onclick="generateAllIcons()">Generate All Icons</button>
+
+    <div class="icon-container" id="icons"></div>
+    <div class="download-links" id="downloads"></div>
+
+    <script>
+        const sizes = [72, 96, 128, 144, 152, 192, 384, 512];
+
+        function drawIcon(canvas, size) {
+            const ctx = canvas.getContext('2d');
+            const scale = size / 512;
+
+            // Background
+            ctx.fillStyle = '#2c3e50';
+            roundRect(ctx, 0, 0, size, size, 12 * scale);
+            ctx.fill();
+
+            // Map pin
+            ctx.save();
+            ctx.translate(size / 2, size * 0.47);
+            ctx.scale(scale, scale);
+
+            ctx.fillStyle = '#3498db';
+            ctx.beginPath();
+            ctx.moveTo(0, -140);
+            ctx.bezierCurveTo(-77.32, -140, -140, -77.32, -140, 0);
+            ctx.bezierCurveTo(-140, 77.32, 0, 180, 0, 180);
+            ctx.bezierCurveTo(0, 180, 140, 77.32, 140, 0);
+            ctx.bezierCurveTo(140, -77.32, 77.32, -140, 0, -140);
+            ctx.closePath();
+            ctx.fill();
+
+            // Inner circle
+            ctx.fillStyle = '#2c3e50';
+            ctx.beginPath();
+            ctx.arc(0, -10, 50, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+
+            // Text
+            ctx.fillStyle = 'white';
+            ctx.font = `bold ${72 * scale}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('NH|ME', size / 2, size * 0.9);
+        }
+
+        function roundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        function generateAllIcons() {
+            const container = document.getElementById('icons');
+            const downloads = document.getElementById('downloads');
+            container.innerHTML = '';
+            downloads.innerHTML = '<h3>Download Links (right-click and Save As):</h3>';
+
+            sizes.forEach(size => {
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                drawIcon(canvas, size);
+                container.appendChild(canvas);
+
+                const link = document.createElement('a');
+                link.href = canvas.toDataURL('image/png');
+                link.download = `icon-${size}.png`;
+                link.textContent = `icon-${size}.png (${size}x${size})`;
+                downloads.appendChild(link);
+            });
+        }
+
+        // Auto-generate on load
+        window.onload = generateAllIcons;
+    </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="64" fill="#2c3e50"/>
+  <g transform="translate(256, 240)">
+    <!-- Map pin shape -->
+    <path d="M0,-140 C-77.32,-140 -140,-77.32 -140,0 C-140,77.32 0,180 0,180 C0,180 140,77.32 140,0 C140,-77.32 77.32,-140 0,-140 Z" fill="#3498db"/>
+    <!-- Inner circle -->
+    <circle cx="0" cy="-10" r="50" fill="#2c3e50"/>
+    <!-- NH/ME text -->
+  </g>
+  <!-- Text at bottom -->
+  <text x="256" y="460" text-anchor="middle" font-family="Arial, sans-serif" font-size="72" font-weight="bold" fill="white">NH|ME</text>
+</svg>
