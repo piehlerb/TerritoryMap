@@ -2,7 +2,7 @@
     "name": "NH & ME Territory Map",
     "short_name": "Territory Map",
     "description": "Interactive map of New Hampshire and Maine zip codes with territory highlighting",
-    "start_url": "/index.html",
+    "start_url": "./index.html",
     "display": "standalone",
     "background_color": "#2c3e50",
     "theme_color": "#2c3e50",

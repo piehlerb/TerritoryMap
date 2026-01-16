@@ -1,22 +1,25 @@
 // Service Worker for Territory Map PWA
 const CACHE_NAME = 'territory-map-v1';
 
+// Base path - change to '/' for root hosting, '/TerritoryMap/' for GitHub Pages
+const BASE_PATH = '/TerritoryMap/';
+
 // Files to cache for offline use
 const STATIC_ASSETS = [
-    '/',
-    '/index.html',
-    '/app.js',
-    '/zip-data-nh.js',
-    '/zip-data-me.js',
-    '/manifest.json',
-    '/icons/icon-72.png',
-    '/icons/icon-96.png',
-    '/icons/icon-128.png',
-    '/icons/icon-144.png',
-    '/icons/icon-152.png',
-    '/icons/icon-192.png',
-    '/icons/icon-384.png',
-    '/icons/icon-512.png'
+    BASE_PATH,
+    BASE_PATH + 'index.html',
+    BASE_PATH + 'app.js',
+    BASE_PATH + 'zip-data-nh.js',
+    BASE_PATH + 'zip-data-me.js',
+    BASE_PATH + 'manifest.json',
+    BASE_PATH + 'icons/icon-72.png',
+    BASE_PATH + 'icons/icon-96.png',
+    BASE_PATH + 'icons/icon-128.png',
+    BASE_PATH + 'icons/icon-144.png',
+    BASE_PATH + 'icons/icon-152.png',
+    BASE_PATH + 'icons/icon-192.png',
+    BASE_PATH + 'icons/icon-384.png',
+    BASE_PATH + 'icons/icon-512.png'
 ];
 
 // External resources to cache
@@ -138,7 +141,7 @@ self.addEventListener('fetch', (event) => {
                     .catch(() => {
                         // If both cache and network fail, return offline page for HTML
                         if (event.request.headers.get('accept').includes('text/html')) {
-                            return caches.match('/index.html');
+                            return caches.match(BASE_PATH + 'index.html');
                         }
                     });
             })
